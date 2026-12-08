@@ -34,7 +34,7 @@ jobs:
           app=VideoM4.app
           bin="$app/Contents/Resources/bin"
           codesign --verify --deep --strict "$app"
-          lipo -verify_arch arm64 "$app/Contents/MacOS/VideoM4"
+          lipo "$app/Contents/MacOS/VideoM4" -verify_arch arm64
           for name in yt-dlp deno ffmpeg ffprobe; do
             test -x "$bin/$name"
           done
