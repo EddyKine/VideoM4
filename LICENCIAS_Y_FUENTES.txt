@@ -1,0 +1,30 @@
+VIDEOM4 — COMPONENTES Y LICENCIAS
+================================
+
+Código fuente propio de la interfaz de VideoM4: incluido en Codigo/VideoM4.swift.
+VideoM4 no es un producto oficial ni afiliado a YouTube, Google, yt-dlp,
+Deno ni FFmpeg.
+
+1) yt-dlp
+Proyecto: https://github.com/yt-dlp/yt-dlp
+Binario: yt-dlp_macos, publicación oficial 2026.10.26.
+Licencia de la distribución PyInstaller: GPLv3+ con componentes de terceros.
+Licencias y fuentes completas en el repositorio oficial del proyecto.
+
+2) Deno
+Proyecto: https://github.com/denoland/deno
+Binario: deno-aarch64-apple-darwin.zip, v2.9.8.
+Licencia: MIT y licencias de componentes asociados.
+
+3) FFmpeg y FFprobe
+Código fuente: https://ffmpeg.org/
+Compilaciones macOS arm64: https://ffmpeg.martin-riedl.de/
+Versión del constructor: 9.1, paquete macOS Apple Silicon.
+Licencia: LGPL o GPL según las opciones con las que se haya compilado.
+Para conocer la configuración de la compilación: ejecuta el binario con -version.
+
+NOTA DE REDISTRIBUCIÓN
+Este KIT se entrega sin los binarios de terceros: el constructor los
+obtiene por separado de sus fuentes publicadas. Si redistribuyes una
+VideoM4.app ya construida, revisa las obligaciones de las licencias
+GPL/LGPL, la disponibilidad del código fuente y los avisos de terceros.

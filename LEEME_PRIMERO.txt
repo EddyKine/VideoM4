@@ -1,0 +1,75 @@
+VIDEOM4 1.0 — MAC APPLE SILICON
+=============================================
+
+OBJETIVO
+Aplicación gráfica autocontenida para descargar videos de YouTube a una
+resolución máxima seleccionable de 2160p (4K), 1440p, 1080p, 720p, 480p
+o 360p, o extraer audio M4A.
+
+INSTALACIÓN (UNA SOLA VEZ)
+1. Descomprime VideoM4_MacM4_Kit_v1.0.zip en tu Mac mini M4.
+2. Abre «Construir_VideoM4.command» (doble clic; si macOS lo impide,
+   usa clic secundario > Abrir). El constructor mostrará los pasos en Terminal.
+3. Requiere conexión a Internet para recuperar los ejecutables desde sus
+   fuentes identificadas. Comprueba el SHA-256 de todos los paquetes.
+4. El constructor compila la interfaz con Swift de Apple y genera
+   «VideoM4.app» en esta misma carpeta, abriéndola al finalizar.
+5. Puedes trasladar solamente «VideoM4.app» a Aplicaciones; funcionará
+   sin la carpeta de código ni el constructor.
+
+REQUISITO SOLO PARA CONSTRUIR
+- macOS 13 o superior, Apple Silicon (M1/M2/M3/M4).
+- Herramientas de línea de comandos de Apple (Swift), que suelen estar
+  presentes si ya compilas proyectos en tu Mac.
+- Si faltan: xcode-select --install
+  NO se necesita Xcode completo, Homebrew, Python ni instalar FFmpeg o
+  Deno en el sistema.
+
+USO
+1. Pega el enlace HTTPS de un video de YouTube.
+2. Opcional: pulsa la lupa para leer título, canal y duración.
+3. Elige VIDEO o AUDIO.
+4. En VIDEO, selecciona el techo de resolución: 4K o menos. El programa
+   usará el formato disponible de mayor calidad, hasta ese límite.
+   El contenedor final será MP4 o MKV según los códecs. La aplicación
+   concatena automáticamente las pistas de video y audio cuando corresponda.
+5. En AUDIO, se genera M4A; se conserva AAC/M4A sin recodificar cuando
+   la fuente dispone de él. De lo contrario se convierte a M4A.
+6. Elige la carpeta y pulsa Descargar. Se muestra progreso y estado.
+
+SEGURIDAD Y PRIVACIDAD
+- No solicita cuentas, contraseñas ni cookies del navegador.
+- Solo acepta enlaces HTTPS de dominios de YouTube.
+- No usa comandos del sistema construidos con texto de la URL.
+- La aplicación no incluye rastreadores, servidores propios ni publicidad.
+- El código está disponible en Codigo/VideoM4.swift.
+- El constructor descarga yt-dlp y Deno de sus GitHub oficiales;
+  FFmpeg de un servidor público de compilaciones estáticas para macOS.
+- Los componentes quedan DENTRO de VideoM4.app. Nada se instala
+  globalmente en /usr/local, Homebrew ni Python.
+- La firma es local (ad hoc); NO es una aplicación notarizada por Apple.
+  macOS podría solicitar permiso para ejecutar una app construida localmente.
+
+LIMITACIONES REALES
+- Este kit se entrega como proyecto construible: no es una .app macOS
+  precompilada. El entorno de generación no dispone de macOS para compilarla
+  ni probarla en un Mac real.
+- No se garantiza que todas las URLs tengan versiones 4K o pistas M4A.
+- Videos con DRM, privados, eliminados, de pago o restringidos pueden fallar.
+  La app no ofrece mecanismos para saltar restricciones o DRM.
+- YouTube modifica frecuentemente su plataforma. Si yt-dlp deja de
+  funcionar, puede ser necesario actualizar la versión y reconstruir.
+- Solo descarga UN video por enlace, no listas de reproducción completas.
+- No hace conversiones de video pesadas: conserva los códecs disponibles
+  y elige MP4 o MKV al unir pistas. Algunos MP4 con códecs modernos
+  podrían requerir un reproductor compatible.
+
+USO RESPONSABLE
+Descarga únicamente videos y audios propios, libres o que tengas
+permiso de guardar. Verifica los términos del servicio correspondiente.
+
+ARCHIVOS
+Construir_VideoM4.command: constructor de una sola ejecución.
+Codigo/VideoM4.swift: aplicación nativa SwiftUI (fuente auditable).
+Recursos/Icono_VideoM4_1024.png: icono original.
+LICENCIAS_Y_FUENTES.txt: origen, licencias y atribuciones.

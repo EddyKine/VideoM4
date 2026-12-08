@@ -1,0 +1,13 @@
+.DS_Store
+*.app/
+*.dmg
+*.zip
+*.log
+.env
+.env.*
+*.pem
+*.p12
+*.mp4
+*.mkv
+*.m4a
+.build/
