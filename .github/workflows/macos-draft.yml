@@ -1,0 +1,57 @@
+name: 'VideoM4: compilación y borrador para macOS'
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: videom4-release-draft
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'EddyKine/VideoM4' && github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - name: Obtener las fuentes
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Construir para Apple Silicon
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          sed '/^open "$FINAL"$/d' Construir_VideoM4.command > .ci-build.command
+          bash .ci-build.command
+      - name: Verificar la app y sus motores
+        shell: bash
+        run: |
+          set -euo pipefail
+          app=VideoM4.app
+          bin="$app/Contents/Resources/bin"
+          codesign --verify --deep --strict "$app"
+          lipo -verify_arch arm64 "$app/Contents/MacOS/VideoM4"
+          for name in yt-dlp deno ffmpeg ffprobe; do
+            test -x "$bin/$name"
+          done
+          "$bin/yt-dlp" --ignore-config --version
+          "$bin/deno" --version
+          "$bin/ffmpeg" -version
+          "$bin/ffprobe" -version
+          "$bin/ffmpeg" -nostdin -v error -f lavfi -i color=c=black:s=64x64:r=10 -t 1 -c:v mpeg4 "$RUNNER_TEMP/videom4-test.mp4"
+          "$bin/ffprobe" -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$RUNNER_TEMP/videom4-test.mp4" | grep -qx mpeg4
+      - name: Empaquetar y guardar solo como borrador
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=v1.0.0
+          zip=VideoM4-macOS-AppleSilicon.zip
+          ditto -c -k --sequesterRsrc --keepParent VideoM4.app "$zip"
+          shasum -a 256 "$zip" > SHA256SUMS.txt
+          gh release create "$tag" "$zip" SHA256SUMS.txt --draft --target "$GITHUB_SHA" --title "VideoM4 1.0 para Apple Silicon" --notes "Borrador para pruebas. Incluye yt-dlp, Deno, FFmpeg y FFprobe. Firma local, sin notarización. No publicar hasta completar la prueba en un Mac y revisar los avisos y las fuentes de las dependencias."
